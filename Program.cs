@@ -41,4 +41,12 @@ app.UseCors("TumunuKabulEt");
 app.UseAuthorization();
 app.MapControllers();
 
+// Veritabanı tablolarını otomatik oluşturma kodu
+using (var scope = app.Services.CreateScope())
+{
+    // EkinoxDbContext kısmını kendi veritabanı dosyanın adıyla değiştir (Ekran görüntülerinde EkinoxDbContext olarak görmüştüm)
+    var db = scope.ServiceProvider.GetRequiredService<EkinoxDbContext>();
+    db.Database.Migrate();
+}
+
 app.Run();
